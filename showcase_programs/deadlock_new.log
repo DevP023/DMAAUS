@@ -1,0 +1,188 @@
+[*] Initializing eBPF Debugger for targets: ['dyn_timed']... (mode: trace)
+[*] Attached __libc_start_main uprobe filter (skipping startup overhead)...
+[*] Listening for process execution...
+
+
+[*] Traced (not paused) -> sys_rseq (ID 334)
+    Subsystem : [Restartable Sequences] | Target PID: 20314 | TID: 20315
+    Arguments : arg0=0x7c0a3adfffe0, arg1=0x20, arg2=0x0, arg3=0x53053053, arg4=0x0, arg5=0x7c0a3b1fa440
+
+[*] Traced (not paused) -> sys_set_robust_list (ID 273)
+    Subsystem : [Futex Robust List] | Target PID: 20314 | TID: 20315
+    Arguments : arg0=0x7c0a3adff9a0, arg1=0x18, arg2=0x0, arg3=0x53053053, arg4=0x0, arg5=0x7c0a3b1fa440
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20315
+    Arguments : how: 2, set: 0x7c0a3adfffb0, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_clock_nanosleep (ID 230)
+    Subsystem : [Clocks & Time] | Target PID: 20314 | TID: 20315
+    Arguments : clock: CLOCK_REALTIME (0), flags: 0, req_ptr: 0x7c0a3adfee70
+
+[*] Traced (not paused) -> sys_rseq (ID 334)
+    Subsystem : [Restartable Sequences] | Target PID: 20314 | TID: 20316
+    Arguments : arg0=0x7c0a3a5fefe0, arg1=0x20, arg2=0x0, arg3=0x53053053, arg4=0x75, arg5=0x0
+
+[*] Traced (not paused) -> sys_set_robust_list (ID 273)
+    Subsystem : [Futex Robust List] | Target PID: 20314 | TID: 20316
+    Arguments : arg0=0x7c0a3a5fe9a0, arg1=0x18, arg2=0x0, arg3=0x53053053, arg4=0x75, arg5=0x0
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20316
+    Arguments : how: 2, set: 0x7c0a3a5fefb0, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_clock_nanosleep (ID 230)
+    Subsystem : [Clocks & Time] | Target PID: 20314 | TID: 20316
+    Arguments : clock: CLOCK_REALTIME (0), flags: 0, req_ptr: 0x7c0a3a5fde50
+
+[*] Traced (not paused) -> sys_13 (ID 13)
+    Subsystem : [General System Call] | Target PID: 20314 | TID: 20314
+    Arguments : arg0=0x21, arg1=0x7ffd3efa8b10, arg2=0x0, arg3=0x8, arg4=0x0, arg5=0x7c0a3b1c9380
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20314
+    Arguments : how: 1, set: 0x7ffd3efa8cd8, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_mmap (ID 9)
+    Subsystem : [Memory Mapping] | Target PID: 20314 | TID: 20314
+    Arguments : addr: 0x0, len: 8392704, prot: 0x0, flags: 0x20022, fd: 4294967295
+
+[*] Traced (not paused) -> sys_mprotect (ID 10)
+    Subsystem : [Memory Protection] | Target PID: 20314 | TID: 20314
+    Arguments : addr: 0x7c0a3a600000, len: 8388608, prot: 0x3
+
+[*] Traced (not paused) -> sys_318 (ID 318)
+    Subsystem : [General System Call] | Target PID: 20314 | TID: 20314
+    Arguments : arg0=0x7c0a3b00b178, arg1=0x8, arg2=0x1, arg3=0x801000, arg4=0xffffffff, arg5=0x0
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 20314 | TID: 20314
+    Arguments : brk_addr: 0x0
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 20314 | TID: 20314
+    Arguments : brk_addr: 0x5ba06c560000
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20314
+    Arguments : how: 0, set: 0x7c0a3afd6e70, oldset: 0x7ffd3efa8cc8, sigsetsize: 8
+
+[*] Traced (never signal-gated) -> sys_clone3 (ID 435)
+    Subsystem : [Process/Thread Creation] | Target PID: 20314 | TID: 20314
+    Arguments : clone_args_ptr: 0x7ffd3efa8bc0, size: 88
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20314
+    Arguments : how: 2, set: 0x7ffd3efa8cc8, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_mmap (ID 9)
+    Subsystem : [Memory Mapping] | Target PID: 20314 | TID: 20314
+    Arguments : addr: 0x0, len: 8392704, prot: 0x0, flags: 0x20022, fd: 4294967295
+
+[*] Traced (not paused) -> sys_mprotect (ID 10)
+    Subsystem : [Memory Protection] | Target PID: 20314 | TID: 20314
+    Arguments : addr: 0x7c0a39dff000, len: 8388608, prot: 0x3
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20314
+    Arguments : how: 0, set: 0x7c0a3afd6e70, oldset: 0x7ffd3efa8cc8, sigsetsize: 8
+
+[*] Traced (never signal-gated) -> sys_clone3 (ID 435)
+    Subsystem : [Process/Thread Creation] | Target PID: 20314 | TID: 20314
+    Arguments : clone_args_ptr: 0x7ffd3efa8bc0, size: 88
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20314
+    Arguments : how: 2, set: 0x7ffd3efa8cc8, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 20314 | TID: 20314
+    Arguments : uaddr: 0x7c0a3adff990, op: FUTEX_WAIT_BITSET, val: 20315
+[+] Kernel caught execution of 'dyn_timed'! Auto-registered PID: 20314
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 20314 | TID: 20315
+    Arguments : uaddr: 0x5ba044d44080, op: FUTEX_WAIT|PRIVATE, val: 2
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 20314 | TID: 20316
+    Arguments : uaddr: 0x5ba044d44040, op: FUTEX_WAIT_BITSET|PRIVATE, val: 2
+
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 1000.09 ms -- PID 20314 (TID 20315)
+    Subsystem : [Clocks & Time] | Threshold: 5.00 ms
+    #0  0x00007c0a3aeecb9f in __GI___clock_nanosleep+0xbf [libc.so.6]
+    #1  0x00007c0a3aef9ae7 in nanosleep+0x17 [libc.so.6]
+    #2  0x00007c0a3af0ed53 in sleep+0x43 [libc.so.6]
+    #3  0x00005ba044d41272 in thread1+0x29 [dyn_timed]
+    #4  0x00007c0a3ae9cb64 in start_thread+0x384 [libc.so.6]
+    #5  0x00007c0a3af29e8c in __GI___clone3+0x2c [libc.so.6]
+
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 1000.06 ms -- PID 20314 (TID 20316)
+    Subsystem : [Clocks & Time] | Threshold: 5.00 ms
+    #0  0x00007c0a3aeecb9f in __GI___clock_nanosleep+0xbf [libc.so.6]
+    #1  0x00007c0a3aef9ae7 in nanosleep+0x17 [libc.so.6]
+    #2  0x00007c0a3af0ed53 in sleep+0x43 [libc.so.6]
+    #3  0x00005ba044d412de in thread2+0x38 [dyn_timed]
+    #4  0x00007c0a3ae9cb64 in start_thread+0x384 [libc.so.6]
+    #5  0x00007c0a3af29e8c in __GI___clone3+0x2c [libc.so.6]
+
+[!!] DEADLOCK DETECTED -- PID 20314 (dyn_timed)
+    Wait-for cycle: TID 20315 -> TID 20316 -> TID 20315
+    (each thread is blocked on a lock held by the next; none of them can ever proceed)
+    TID 20315 blocked 2.2s on mutex lock_b (0x5ba044d44080), held by TID 20316
+        #0  0x00007c0a3ae99030 in __lll_lock_wait+0x30 [libc.so.6]
+        #1  0x00005ba044d41281 in thread1+0x38 [dyn_timed]
+        #2  0x00007c0a3ae9cb64 in start_thread+0x384 [libc.so.6]
+        #3  0x00007c0a3af29e8c in __GI___clone3+0x2c [libc.so.6]
+    TID 20316 blocked 2.2s on mutex lock_a (0x5ba044d44040), held by TID 20315
+        #0  0x00007c0a3ae98cf7 in __GI___futex_abstimed_wait64+0x37 [libc.so.6]
+        #1  0x00005ba044d41311 in thread2+0x6b [dyn_timed]
+        #2  0x00007c0a3ae9cb64 in start_thread+0x384 [libc.so.6]
+        #3  0x00007c0a3af29e8c in __GI___clone3+0x2c [libc.so.6]
+    Also blocked (not part of the cycle):
+      TID 20314 (main) blocked 3.2s waiting for TID 20315 to exit (pthread_join)  <-- stuck behind the deadlock
+
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 20314 | TID: 20316
+    Arguments : uaddr: 0x5ba044d44080, op: FUTEX_WAKE|PRIVATE, val: 1
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 20314 | TID: 20316
+    Arguments : how: 0, set: 0x7c0a3a5fefb0, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_28 (ID 28)
+    Subsystem : [General System Call] | Target PID: 20314 | TID: 20316
+    Arguments : arg0=0x7c0a39dfe000, arg1=0x7fb000, arg2=0x4, arg3=0x8, arg4=0x7c0a3a5fe6c0, arg5=0xffffffff
+
+[*] Traced (not paused) -> sys_60 (ID 60)
+    Subsystem : [General System Call] | Target PID: 20314 | TID: 20316
+    Arguments : arg0=0x0, arg1=0x800000, arg2=0x3c, arg3=0x8, arg4=0xca, arg5=0xffffffff
+
+[SLOW CALL] sys_futex (ID 202) took 10000.10 ms -- PID 20314 (TID 20316)
+    Subsystem : [Futex / Thread Contention] | Threshold: 5.00 ms
+    #0  0x00007c0a3ae98cf7 in __GI___futex_abstimed_wait64+0x37 [libc.so.6]
+    #1  0x00005ba044d41311 in thread2+0x6b [dyn_timed]
+    #2  0x00007c0a3ae9cb64 in start_thread+0x384 [libc.so.6]
+    #3  0x00007c0a3af29e8c in __GI___clone3+0x2c [libc.so.6]
+
+[FREQUENCY SUMMARY] PID 20314 -- syscalls by count
+    Syscall               Subsystem                          Count
+    sys_rt_sigprocmask    Signal Mask Operations                 8
+    sys_futex             Futex / Thread Contention              4
+    sys_mmap              Memory Mapping                         2
+    sys_clone3            Process/Thread Creation                2
+    sys_brk               Heap Allocation                        2
+    sys_set_robust_list   Futex Robust List                      2
+    sys_rseq              Restartable Sequences                  2
+    sys_clock_nanosleep   Clocks & Time                          2
+    sys_mprotect          Memory Protection                      2
+    sys_60                General System Call                    1
+    sys_318               General System Call                    1
+    sys_13                General System Call                    1
+    sys_28                General System Call                    1
+    --------------------------------------------------------------
+    TOTAL                                                       30
+
+
+[*] Detaching debugger framework safely.

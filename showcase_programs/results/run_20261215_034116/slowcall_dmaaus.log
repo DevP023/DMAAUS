@@ -1,0 +1,253 @@
+[*] Initializing eBPF Debugger for targets: ['dyn_slowcall']... (mode: trace)
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:12:
+arch/x86/include/asm/current.h:23:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+   23 |                 return this_cpu_read_const(const_current_task);
+      |                        ^
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:38: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                                             ^
+note: (skipping 4 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:90:1: note: expanded from here
+   90 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:12:
+arch/x86/include/asm/current.h:23:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:9: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:89:1: note: expanded from here
+   89 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:13:
+arch/x86/include/asm/processor.h:559:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+  559 |                 return this_cpu_read_const(const_cpu_current_top_of_stack);
+      |                        ^
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:38: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                                             ^
+note: (skipping 4 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:116:1: note: expanded from here
+  116 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:13:
+arch/x86/include/asm/processor.h:559:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:9: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:115:1: note: expanded from here
+  115 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+4 warnings generated.
+[*] Attached __libc_start_main uprobe filter (skipping startup overhead)...
+[*] Listening for process execution...
+
+[+] Kernel caught execution of 'dyn_slowcall'! Auto-registered PID: 25907
+
+[*] Traced (not paused) -> sys_set_robust_list (ID 273)
+    Subsystem : [Futex Robust List] | Target PID: 25908 | TID: 25908
+    Arguments : arg0=0x7147991cea20, arg1=0x18, arg2=0x0, arg3=0x7147991cea10, arg4=0x0, arg5=0x7147991f8380
+
+[*] Traced (not paused) -> sys_257 (ID 257)
+    Subsystem : [General System Call] | Target PID: 25908 | TID: 25908
+    Arguments : arg0=0xffffff9c, arg1=0x5acbecdf0008, arg2=0x2, arg3=0x0, arg4=0x1, arg5=0x7147991ce740
+
+[*] Traced (not paused) -> sys_5 (ID 5)
+    Subsystem : [General System Call] | Target PID: 25908 | TID: 25908
+    Arguments : arg0=0x1, arg1=0x7fff0cb1cc60, arg2=0x714799002ee0, arg3=0x0, arg4=0x1, arg5=0x7147991ce740
+
+[*] Traced (not paused) -> sys_318 (ID 318)
+    Subsystem : [General System Call] | Target PID: 25908 | TID: 25908
+    Arguments : arg0=0x71479900b178, arg1=0x8, arg2=0x1, arg3=0x0, arg4=0x1, arg5=0x7147991ce740
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 25908 | TID: 25908
+    Arguments : brk_addr: 0x0
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 25908 | TID: 25908
+    Arguments : brk_addr: 0x5acc2691a000
+
+[*] Traced (not paused) -> sys_flock (ID 73)
+    Subsystem : [File Locking] | Target PID: 25908 | TID: 25908
+    Arguments : arg0=0x4, arg1=0x2, arg2=0xffffffffffffffff, arg3=0x1, arg4=0x714799004b20, arg5=0x0
+
+[*] Traced (not paused) -> sys_257 (ID 257)
+    Subsystem : [General System Call] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0xffffff9c, arg1=0x5acbecdf0008, arg2=0x42, arg3=0x1a4, arg4=0x0, arg5=0x7147991f8380
+
+[*] Traced (not paused) -> sys_flock (ID 73)
+    Subsystem : [File Locking] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0x3, arg1=0x2, arg2=0x0, arg3=0x1a4, arg4=0x0, arg5=0x7147991f8380
+
+[*] Traced (never signal-gated) -> sys_clone (ID 56)
+    Subsystem : [Process/Thread Creation] | Target PID: 25907 | TID: 25907
+    Arguments : flags: 0x1200011, stack: 0x0, parent_tid: 0x0, child_tid: 0x7147991cea10, tls: 0x0
+
+[*] Traced (not paused) -> sys_5 (ID 5)
+    Subsystem : [General System Call] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0x1, arg1=0x7fff0cb1cc60, arg2=0x714799002ee0, arg3=0x7147991cea10, arg4=0x2, arg5=0x7147991f8380
+
+[*] Traced (not paused) -> sys_318 (ID 318)
+    Subsystem : [General System Call] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0x71479900b178, arg1=0x8, arg2=0x1, arg3=0x7147991cea10, arg4=0x2, arg5=0x7147991f8380
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 25907 | TID: 25907
+    Arguments : brk_addr: 0x0
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 25907 | TID: 25907
+    Arguments : brk_addr: 0x5acc2691a000
+
+[*] Traced (not paused) -> sys_clock_nanosleep (ID 230)
+    Subsystem : [Clocks & Time] | Target PID: 25907 | TID: 25907
+    Arguments : clock: CLOCK_REALTIME (0), flags: 0, req_ptr: 0x7fff0cb1cdf0
+[+] PID 25907 forked a new process -> following child PID 25908 too (a new process, not a thread)
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 25907 | STDOUT (1) | 45 bytes
+    Buffer Ptr: 0x5acc268f92a0
+    Payload   : "dyn_slowcall(parent): holding lock for 3s..."
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 25908 | STDOUT (1) | 40 bytes
+    Buffer Ptr: 0x5acc268f92a0
+    Payload   : "dyn_slowcall(child): requesting lock..."
+
+[*] Traced (not paused) -> sys_flock (ID 73)
+    Subsystem : [File Locking] | Target PID: 25908 | TID: 25908
+    Arguments : arg0=0x4, arg1=0x8, arg2=0x0, arg3=0x1, arg4=0x714799004b20, arg5=0x0
+
+[*] Traced (not paused) -> sys_close (ID 3)
+    Subsystem : [File Descriptor Management] | Target PID: 25908 | TID: 25908
+    Arguments : fd: 4
+
+[*] Traced (not paused) -> sys_exit_group (ID 231)
+    Subsystem : [Process Termination] | Target PID: 25908 | TID: 25908
+    Arguments : exit_status: 0
+
+[*] Traced (not paused) -> sys_flock (ID 73)
+    Subsystem : [File Locking] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0x3, arg1=0x8, arg2=0x0, arg3=0x7fff0cb1cdf0, arg4=0x714799004b20, arg5=0x0
+
+[*] Traced (not paused) -> sys_61 (ID 61)
+    Subsystem : [General System Call] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0x6534, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x714799004b20, arg5=0x0
+
+[*] Traced (not paused) -> sys_close (ID 3)
+    Subsystem : [File Descriptor Management] | Target PID: 25907 | TID: 25907
+    Arguments : fd: 3
+
+[*] Traced (not paused) -> sys_87 (ID 87)
+    Subsystem : [General System Call] | Target PID: 25907 | TID: 25907
+    Arguments : arg0=0x5acbecdf0008, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x714799004b20, arg5=0x0
+
+[*] Traced (not paused) -> sys_exit_group (ID 231)
+    Subsystem : [Process Termination] | Target PID: 25907 | TID: 25907
+    Arguments : exit_status: 0
+
+[SLOW CALL] sys_flock (ID 73) took 3000.22 ms -- PID 25908 (TID 25908)
+    Subsystem : [File Locking] | Threshold: 5.00 ms
+    #0  0x0000714798f175eb in __GI_flock+0xb [libc.so.6]
+    #1  0x0000714798e2a1ca in __libc_start_call_main+0x7a [libc.so.6]
+    #2  0x0000714798e2a28b in __libc_start_main_impl+0x8b [libc.so.6]
+    #3  0x00005acbecdef1c5 in _start+0x25 [dyn_slowcall]
+
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 3000.14 ms -- PID 25907 (TID 25907)
+    Subsystem : [Clocks & Time] | Threshold: 5.00 ms
+    #0  0x0000714798eecb3a in __GI___clock_nanosleep+0x5a [libc.so.6]
+    #1  0x0000714798ef9ae7 in nanosleep+0x17 [libc.so.6]
+    #2  0x0000714798f0ed53 in sleep+0x43 [libc.so.6]
+    #3  0x00005acbecdef39a in main+0x111 [dyn_slowcall]
+    #4  0x0000714798e2a1ca in __libc_start_call_main+0x7a [libc.so.6]
+    #5  0x0000714798e2a28b in __libc_start_main_impl+0x8b [libc.so.6]
+    #6  0x00005acbecdef1c5 in _start+0x25 [dyn_slowcall]
+
+[FREQUENCY SUMMARY] PID 25908 -- syscalls by count
+    Syscall               Subsystem                          Count
+    sys_flock             File Locking                           2
+    sys_brk               Heap Allocation                        2
+    sys_5                 General System Call                    1
+    sys_close             File Descriptor Management             1
+    sys_257               General System Call                    1
+    sys_set_robust_list   Futex Robust List                      1
+    sys_write             I/O Write Operation                    1
+    sys_318               General System Call                    1
+    sys_exit_group        Process Termination                    1
+    --------------------------------------------------------------
+    TOTAL                                                       11
+
+
+[FREQUENCY SUMMARY] PID 25907 -- syscalls by count
+    Syscall               Subsystem                          Count
+    sys_brk               Heap Allocation                        2
+    sys_flock             File Locking                           2
+    sys_write             I/O Write Operation                    1
+    sys_clone             Process/Thread Creation                1
+    sys_318               General System Call                    1
+    sys_close             File Descriptor Management             1
+    sys_61                General System Call                    1
+    sys_5                 General System Call                    1
+    sys_87                General System Call                    1
+    sys_exit_group        Process Termination                    1
+    sys_257               General System Call                    1
+    sys_clock_nanosleep   Clocks & Time                          1
+    --------------------------------------------------------------
+    TOTAL                                                       14
+
+
+[*] Detaching debugger framework safely.

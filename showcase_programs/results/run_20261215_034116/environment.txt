@@ -1,0 +1,26 @@
+Tue Dec 15 03:41:16 AM IST 2026
+7.0.0-44-generic
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+Model name:                              Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz
+BIOS Model name:                         Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz To Be Filled By O.E.M. CPU @ 2.3GHz
+Mem:           7.6Gi       3.7Gi       1.4Gi       405Mi       3.2Gi       3.9Gi
+governor: powersave
+ptrace_scope: 1
+Python 3.12.3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+strace -- version 6.8
+GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+ii  bpfcc-tools                                      0.29.1+ds-1ubuntu7                               all          tools for BPF Compiler Collection (BCC)
+ii  libbpfcc:amd64                                   0.29.1+ds-1ubuntu7                               amd64        shared library for BPF Compiler Collection (BCC)
+ii  python3-bpfcc                                    0.29.1+ds-1ubuntu7                               all          Python 3 wrappers for BPF Compiler Collection (BCC)
+commit: 79b3b28ffc782a9aae59a27e0480279083ba4dba
+39f1148437da4ae5ac1eaf6c9961e295ace0ac77d05a93458a219b8fb88534cf  ebpf_debugger_1.py
+3982fdf3f4ac7380b0d1ca80876de0cf51c246fef92130d4761a7689f9fc3705  ./dyn_deadlock.c
+6108eabc7b5c3bfa0cce2a412cfb194adf5a97363973680540ae617d15ae704d  ./dyn_exitlock.c
+251ca76e7cbca481c90bec8f0673d9c897c7994461652b9e1b4206e1d3956046  ./dyn_licensecheck.c
+a07755c42aadd3534833f16c12010e7cfa5c45474f4ca553158546592a9ffc88  ./dyn_netclient.c
+2dfc061ee2a781c2b2d466ad7ee6594267442120c9f0939b319a8918d4e13ef0  ./dyn_netserver.c
+a317fd548bcb6568ef2b9cc3623ccd3e3e133f1f7f7ff45b09416952039a87fc  ./dyn_slowcall.c
+992454d023acc4bec1c36c0a49d325d6a93c9a2dbe3ec77b4a851626203b64f4  ./dyn_thrash.c
+10d4927feef8ab33fa098a2026a884384b6832569ea7f5af95024267460d3618  ./dyn_timed.c
+87a9c90068abf7708574314b952562ee7ac136023214336cc5d789accebce25c  /home/dev/DMAAUS/showcase_programs/Licence usecase/kiteshield/hello_loop.ks

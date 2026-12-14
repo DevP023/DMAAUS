@@ -1,0 +1,40 @@
+[kiteshield] starting ptrace runtime
+[kiteshield] number of trap points: 3
+[kiteshield] number of encrypted functions: 2
+[kiteshield] list of trap points:
+[kiteshield] 8000010a0 value: f3, type: ent, function: _start (#0)
+[kiteshield] 8000011bf value: c3, type: ret, function: main (#1)
+[kiteshield] 800001189 value: f3, type: ent, function: main (#1)
+[kiteshield] RC4 decrypting binary with key 2ec5033a643e8e61d87c898736029999
+[kiteshield] decrypted 12304 bytes
+[kiteshield] mapping LOAD section from packed binary at 800000000
+[kiteshield] mapping LOAD section from packed binary at 800001000
+[kiteshield] mapping LOAD section from packed binary at 800002000
+[kiteshield] mapping LOAD section from packed binary at 800003000
+[kiteshield] mapping INTERP ELF at path /lib64/ld-linux-x86-64.so.2
+[kiteshield] mapped LOAD section from fd at b00000000
+[kiteshield] interpreter base address is b00000000
+[kiteshield] mapped LOAD section from fd at b00001000
+[kiteshield] mapped LOAD section from fd at b0002c000
+[kiteshield] mapped LOAD section from fd at b00036000
+[kiteshield] binary base address is 800000000
+[kiteshield] taking 7ffefb08c858 as auxv start
+[kiteshield] replaced auxv entry 9 with value 34359742624 (0x8000010a0)
+[kiteshield] replaced auxv entry 3 with value 34359738432 (0x800000040)
+[kiteshield] replaced auxv entry 7 with value 47244640256 (0xb00000000)
+[kiteshield] replaced auxv entry 5 with value 13 (0xd)
+[kiteshield] finished mapping binary into memory
+[kiteshield] control will be passed to packed app at b0001f530
+[kiteshield] child is traced, handing control to packed binary
+[kiteshield] caught SIGTRAP, incrementing SIGTRAP count (antidebug)
+[kiteshield] tid 23044: entering encrypted function _start decrypting with key 356d6ff7072cf8471ed42d67ec830674
+[kiteshield] caught SIGTRAP, incrementing SIGTRAP count (antidebug)
+[kiteshield] caught SIGTRAP, incrementing SIGTRAP count (antidebug)
+[kiteshield] tid 23044: entering encrypted function main decrypting with key bc24aacaef762163bcce5fd2590c0563
+[kiteshield] caught SIGTRAP, incrementing SIGTRAP count (antidebug)
+Hello from inside Kiteshield
+[kiteshield] caught SIGTRAP, incrementing SIGTRAP count (antidebug)
+[kiteshield] tid 23044: leaving function main for address 72b26d42a1ca (no function record) via ret at 8000011bf
+[kiteshield] caught SIGTRAP, incrementing SIGTRAP count (antidebug)
+[kiteshield] tid 23044: exited with status 0
+[kiteshield] all threads exited, exiting

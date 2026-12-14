@@ -12,6 +12,7 @@ int main(void) {
     int fd = open(path, O_CREAT | O_RDWR, 0644);
     if (fd < 0) { perror("open"); return 1; }
 
+    flock(fd, LOCK_EX);       /* lock BEFORE fork so the child must wait */
     pid_t child = fork();
     if (child == 0) {
         int cfd = open(path, O_RDWR);
@@ -23,7 +24,6 @@ int main(void) {
         _exit(0);
     }
 
-    flock(fd, LOCK_EX);
     printf("dyn_slowcall(parent): holding lock for 3s...\n"); fflush(stdout);
     sleep(3);
     flock(fd, LOCK_UN);

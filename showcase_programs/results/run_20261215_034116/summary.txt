@@ -1,0 +1,40 @@
+== build
+== deadlock detection
+  dyn_deadlock: 20 reports in 20 runs (expected 20)
+  dyn_exitlock: 20 reports in 20 runs (expected 20)
+  dyn_timed: 0 reports in 20 runs (expected 0)
+== latency (dyn_slowcall)
+[SLOW CALL] sys_flock (ID 73) took 3000.22 ms -- PID 25908 (TID 25908)
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 3000.14 ms -- PID 25907 (TID 25907)
+== other tools on dyn_deadlock
+  strace log saved
+  gdb log saved
+== license check
+  license_strace: code 0x01
+  license_gdb: code 0x01
+  license_program: License accepted
+== Kiteshield
+[+] PID 26079 forked a new process -> following child PID 26080 too (a new process, not a thread)
+    Payload   : "Hello from inside Kiteshield"
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 30000.07 ms -- PID 26080 (TID 26080)
+    TOTAL                                                        7
+== benchmark (10 runs per configuration)
+config          runs   mean(s)   std(s)   slowdown
+baseline          10    0.5412   0.0060      1.0x
+strace_count      10   18.1319   0.4075     33.5x
+strace_full       10   23.3016   0.3335     43.1x
+dmaaus_trace      10    2.7606   0.0518      5.1x
+
+Count check (should be 1000000 on each line):
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+event records lost in the benchmark (all 10 DMAAUS runs): 8813506
+== done: results/run_20261215_034116

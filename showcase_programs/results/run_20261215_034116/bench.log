@@ -1,0 +1,58 @@
+baseline,1,0.5369
+baseline,2,0.5370
+baseline,3,0.5517
+baseline,4,0.5454
+baseline,5,0.5409
+baseline,6,0.5525
+baseline,7,0.5375
+baseline,8,0.5362
+baseline,9,0.5369
+baseline,10,0.5374
+strace_count,1,17.3797
+strace_count,2,17.7102
+strace_count,3,18.4210
+strace_count,4,18.3855
+strace_count,5,18.3597
+strace_count,6,18.4583
+strace_count,7,18.7835
+strace_count,8,18.1101
+strace_count,9,17.9845
+strace_count,10,17.7270
+strace_full,1,22.9820
+strace_full,2,23.5367
+strace_full,3,22.9316
+strace_full,4,22.8730
+strace_full,5,23.1566
+strace_full,6,23.0720
+strace_full,7,23.6547
+strace_full,8,23.9282
+strace_full,9,23.3928
+strace_full,10,23.4887
+dmaaus_trace,1,2.7192
+dmaaus_trace,2,2.7924
+dmaaus_trace,3,2.7436
+dmaaus_trace,4,2.7422
+dmaaus_trace,5,2.7201
+dmaaus_trace,6,2.7180
+dmaaus_trace,7,2.7252
+dmaaus_trace,8,2.8943
+dmaaus_trace,9,2.7600
+dmaaus_trace,10,2.7911
+
+config          runs   mean(s)   std(s)   slowdown
+baseline          10    0.5412   0.0060      1.0x
+strace_count      10   18.1319   0.4075     33.5x
+strace_full       10   23.3016   0.3335     43.1x
+dmaaus_trace      10    2.7606   0.0518      5.1x
+
+Count check (should be 1000000 on each line):
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000
+    sys_getpid            Process Identity                 1000000

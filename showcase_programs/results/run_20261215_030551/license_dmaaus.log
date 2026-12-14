@@ -1,0 +1,203 @@
+[*] Initializing eBPF Debugger for targets: ['dyn_licensecheck']... (mode: trace)
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:12:
+arch/x86/include/asm/current.h:23:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+   23 |                 return this_cpu_read_const(const_current_task);
+      |                        ^
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:38: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                                             ^
+note: (skipping 4 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:90:1: note: expanded from here
+   90 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:12:
+arch/x86/include/asm/current.h:23:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:9: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:89:1: note: expanded from here
+   89 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:13:
+arch/x86/include/asm/processor.h:559:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+  559 |                 return this_cpu_read_const(const_cpu_current_top_of_stack);
+      |                        ^
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:38: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                                             ^
+note: (skipping 4 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:116:1: note: expanded from here
+  116 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:13:
+arch/x86/include/asm/processor.h:559:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:9: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:115:1: note: expanded from here
+  115 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+4 warnings generated.
+[*] Attached __libc_start_main uprobe filter (skipping startup overhead)...
+[*] Listening for process execution...
+
+[+] Kernel caught execution of 'dyn_licensechec'! Auto-registered PID: 22949
+
+[*] Traced (not paused) -> sys_5 (ID 5)
+    Subsystem : [General System Call] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x1, arg1=0x7ffce1ad3c10, arg2=0x7a5f36002ee0, arg3=0x7ffce1ad3b00, arg4=0x0, arg5=0x7a5f3607e380
+
+[*] Traced (not paused) -> sys_318 (ID 318)
+    Subsystem : [General System Call] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x7a5f3600b178, arg1=0x8, arg2=0x1, arg3=0x7ffce1ad3b00, arg4=0x0, arg5=0x7a5f3607e380
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 22949 | TID: 22949
+    Arguments : brk_addr: 0x0
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 22949 | TID: 22949
+    Arguments : brk_addr: 0x5a7ba2cb8000
+
+[*] Traced (not paused) -> sys_257 (ID 257)
+    Subsystem : [General System Call] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0xffffff9c, arg1=0x5a7b7c63800a, arg2=0x0, arg3=0x0, arg4=0x8, arg5=0x1
+
+[*] Traced (not paused) -> sys_5 (ID 5)
+    Subsystem : [General System Call] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x3, arg1=0x7ffce1ad3ac0, arg2=0x7a5f36002ee0, arg3=0x0, arg4=0x1, arg5=0x0
+
+[*] Traced (not paused) -> sys_close (ID 3)
+    Subsystem : [File Descriptor Management] | Target PID: 22949 | TID: 22949
+    Arguments : fd: 3
+
+[*] Traced (not paused) -> sys_101 (ID 101)
+    Subsystem : [General System Call] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0xffffffff, arg5=0x7
+
+[*] Traced (not paused) -> sys_getpid (ID 39)
+    Subsystem : [Process Identity] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x0, arg5=0x0
+
+[*] Traced (not paused) -> sys_getpid (ID 39)
+    Subsystem : [Process Identity] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x0, arg5=0x0
+
+[*] Traced (not paused) -> sys_getpid (ID 39)
+    Subsystem : [Process Identity] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x0, arg5=0x0
+
+[*] Traced (not paused) -> sys_getpid (ID 39)
+    Subsystem : [Process Identity] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x0, arg5=0x0
+
+[*] Traced (not paused) -> sys_getpid (ID 39)
+    Subsystem : [Process Identity] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x0, arg2=0x0, arg3=0x0, arg4=0x0, arg5=0x0
+
+[*] Traced (not paused) -> sys_5 (ID 5)
+    Subsystem : [General System Call] | Target PID: 22949 | TID: 22949
+    Arguments : arg0=0x0, arg1=0x7ffce1ad3b90, arg2=0x7a5f36002ee0, arg3=0x0, arg4=0x1, arg5=0x0
+
+[*] Traced (not paused) -> sys_exit_group (ID 231)
+    Subsystem : [Process Termination] | Target PID: 22949 | TID: 22949
+    Arguments : exit_status: 0
+
+[TRACE - Input] sys_read (ID 0)
+    Target PID: 22949
+    Captured Input: "Name:	dyn_licensechec"
+
+[TRACE - Input] sys_read (ID 0)
+    Target PID: 22949
+    Captured Input: ""
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 22949 | STDOUT (1) | 121 bytes
+    Buffer Ptr: 0x5a7ba2c972a0
+    Payload   : "[VaultGuard] performing integrity checks..."
+
+[TRACE - Input] sys_read (ID 0)
+    Target PID: 22949
+    Captured Input: "DEMO-1234"
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 22949 | STDOUT (1) | 28 bytes
+    Buffer Ptr: 0x5a7b7c638051
+    Payload   : "Checking license server..."
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 22949 | STDOUT (1) | 27 bytes
+    Buffer Ptr: 0x5a7b7c638077
+    Payload   : "License accepted. Welcome."
+
+[FREQUENCY SUMMARY] PID 22949 -- syscalls by count
+    Syscall               Subsystem                          Count
+    sys_getpid            Process Identity                       5
+    sys_read              I/O Read Operation                     4
+    sys_write             I/O Write Operation                    3
+    sys_5                 General System Call                    3
+    sys_brk               Heap Allocation                        2
+    sys_318               General System Call                    1
+    sys_close             File Descriptor Management             1
+    sys_101               General System Call                    1
+    sys_exit_group        Process Termination                    1
+    sys_257               General System Call                    1
+    --------------------------------------------------------------
+    TOTAL                                                       22
+
+
+[*] Detaching debugger framework safely.

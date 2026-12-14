@@ -1,0 +1,9 @@
+7.0.0-44-generic
+Description:	Ubuntu 24.04.5 LTS
+Model name:                              Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz
+Python 3.12.3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+strace -- version 6.8
+ii  bpfcc-tools                                      0.29.1+ds-1ubuntu7                               all          tools for BPF Compiler Collection (BCC)
+ii  libbpfcc:amd64                                   0.29.1+ds-1ubuntu7                               amd64        shared library for BPF Compiler Collection (BCC)
+ii  python3-bpfcc                                    0.29.1+ds-1ubuntu7                               all          Python 3 wrappers for BPF Compiler Collection (BCC)

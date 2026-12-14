@@ -1,0 +1,42 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffff7bff6c0 (LWP 25947)]
+dyn_deadlock: starting two threads that will deadlock in ~1s...
+thread1: holds A, waiting for B...
+[New Thread 0x7ffff73fe6c0 (LWP 25948)]
+thread2: holds B, waiting for A...
+
+Thread 1 "dyn_deadlock" received signal SIGINT, Interrupt.
+0x00007ffff7c98e31 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=25947, futex_word=0x7ffff7bff990) at ./nptl/futex-internal.c:57
+warning: 57	./nptl/futex-internal.c: No such file or directory
+  Id   Target Id                                        Frame 
+* 1    Thread 0x7ffff7fa0740 (LWP 25944) "dyn_deadlock" 0x00007ffff7c98e31 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=25947, futex_word=0x7ffff7bff990) at ./nptl/futex-internal.c:57
+  2    Thread 0x7ffff7bff6c0 (LWP 25947) "dyn_deadlock" futex_wait (private=0, expected=2, futex_word=0x555555558080 <lock_b>) at ../sysdeps/nptl/futex-internal.h:146
+  3    Thread 0x7ffff73fe6c0 (LWP 25948) "dyn_deadlock" futex_wait (private=0, expected=2, futex_word=0x555555558040 <lock_a>) at ../sysdeps/nptl/futex-internal.h:146
+
+Thread 3 (Thread 0x7ffff73fe6c0 (LWP 25948) "dyn_deadlock"):
+#0  futex_wait (private=0, expected=2, futex_word=0x555555558040 <lock_a>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x555555558040 <lock_a>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x00007ffff7ca01c1 in lll_mutex_lock_optimized (mutex=0x555555558040 <lock_a>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x555555558040 <lock_a>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x0000555555555309 in thread2 (arg=0x0) at dyn_deadlock.c:24
+#5  0x00007ffff7c9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#6  0x00007ffff7d29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x7ffff7bff6c0 (LWP 25947) "dyn_deadlock"):
+#0  futex_wait (private=0, expected=2, futex_word=0x555555558080 <lock_b>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x555555558080 <lock_b>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x00007ffff7ca01c1 in lll_mutex_lock_optimized (mutex=0x555555558080 <lock_b>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x555555558080 <lock_b>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000055555555527f in thread1 (arg=0x0) at dyn_deadlock.c:13
+#5  0x00007ffff7c9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#6  0x00007ffff7d29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x7ffff7fa0740 (LWP 25944) "dyn_deadlock"):
+#0  0x00007ffff7c98e31 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=25947, futex_word=0x7ffff7bff990) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=128, abstime=0x0, clockid=0, expected=25947, futex_word=0x7ffff7bff990) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7ffff7bff990, expected=25947, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=128) at ./nptl/futex-internal.c:139
+#3  0x00007ffff7c9e863 in __pthread_clockjoin_ex (threadid=140737349940928, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00005555555553b2 in main () at dyn_deadlock.c:36
+$1 = 25947
+$2 = 25948

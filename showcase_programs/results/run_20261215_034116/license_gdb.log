@@ -1,0 +1,5 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[VaultGuard] performing integrity checks...
+[VaultGuard] Integrity check failed (code 0x01). Exiting.
+[Inferior 1 (process 25974) exited with code 01]

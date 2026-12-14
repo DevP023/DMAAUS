@@ -1,0 +1,44 @@
+execve("./dyn_licensecheck", ["./dyn_licensecheck"], 0x7ffd0c483d28 /* 17 vars */) = 0
+brk(NULL)                               = 0x56e62512d000
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x72172e3ef000
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+fstat(3, {st_mode=S_IFREG|0644, st_size=97256, ...}) = 0
+mmap(NULL, 97256, PROT_READ, MAP_PRIVATE, 3, 0) = 0x72172e3d7000
+close(3)                                = 0
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\243\2\0\0\0\0\0"..., 832) = 832
+pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+fstat(3, {st_mode=S_IFREG|0755, st_size=2129424, ...}) = 0
+pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+mmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x72172e000000
+mmap(0x72172e028000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x72172e028000
+mmap(0x72172e1b1000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x72172e1b1000
+mmap(0x72172e200000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x72172e200000
+mmap(0x72172e206000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x72172e206000
+close(3)                                = 0
+mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x72172e3d4000
+arch_prctl(ARCH_SET_FS, 0x72172e3d4740) = 0
+set_tid_address(0x72172e3d4a10)         = 25960
+set_robust_list(0x72172e3d4a20, 24)     = 0
+rseq(0x72172e3d5060, 0x20, 0, 0x53053053) = 0
+mprotect(0x72172e200000, 16384, PROT_READ) = 0
+mprotect(0x56e5eb0b6000, 4096, PROT_READ) = 0
+mprotect(0x72172e42f000, 8192, PROT_READ) = 0
+prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+munmap(0x72172e3d7000, 97256)           = 0
+fstat(1, {st_mode=S_IFREG|0644, st_size=2083, ...}) = 0
+getrandom("\x5a\xeb\x2e\xab\x08\x52\x9e\x9d", 8, GRND_NONBLOCK) = 8
+brk(NULL)                               = 0x56e62512d000
+brk(0x56e62514e000)                     = 0x56e62514e000
+openat(AT_FDCWD, "/proc/self/status", O_RDONLY) = 3
+fstat(3, {st_mode=S_IFREG|0444, st_size=0, ...}) = 0
+read(3, "Name:\tdyn_licensechec\nUmask:\t000"..., 1024) = 1024
+read(3, "able\nSpeculationIndirectBranch:\t"..., 1024) = 524
+read(3, "", 1024)                       = 0
+close(3)                                = 0
+write(1, "[VaultGuard] performing integrit"..., 102[VaultGuard] performing integrity checks...
+[VaultGuard] Integrity check failed (code 0x01). Exiting.
+) = 102
+exit_group(1)                           = ?
++++ exited with 1 +++

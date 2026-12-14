@@ -1,0 +1,80 @@
+execve("./dyn_deadlock", ["./dyn_deadlock"], 0x7ffc7c06cc08 /* 17 vars */) = 0
+brk(NULL)                               = 0x5f462435c000
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x764e80be0000
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+fstat(3, {st_mode=S_IFREG|0644, st_size=97256, ...}) = 0
+mmap(NULL, 97256, PROT_READ, MAP_PRIVATE, 3, 0) = 0x764e80bc8000
+close(3)                                = 0
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\243\2\0\0\0\0\0"..., 832) = 832
+pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+fstat(3, {st_mode=S_IFREG|0755, st_size=2129424, ...}) = 0
+pread64(3, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784
+mmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x764e80800000
+mmap(0x764e80828000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x764e80828000
+mmap(0x764e809b1000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x764e809b1000
+mmap(0x764e80a00000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x764e80a00000
+mmap(0x764e80a06000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x764e80a06000
+close(3)                                = 0
+mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x764e80bc5000
+arch_prctl(ARCH_SET_FS, 0x764e80bc5740) = 0
+set_tid_address(0x764e80bc5a10)         = 25924
+set_robust_list(0x764e80bc5a20, 24)     = 0
+rseq(0x764e80bc6060, 0x20, 0, 0x53053053) = 0
+mprotect(0x764e80a00000, 16384, PROT_READ) = 0
+mprotect(0x5f45f941b000, 4096, PROT_READ) = 0
+mprotect(0x764e80c20000, 8192, PROT_READ) = 0
+prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+munmap(0x764e80bc8000, 97256)           = 0
+fstat(1, {st_mode=S_IFREG|0644, st_size=2075, ...}) = 0
+getrandom("\x54\x04\xf1\x53\x01\x06\xf6\xec", 8, GRND_NONBLOCK) = 8
+brk(NULL)                               = 0x5f462435c000
+brk(0x5f462437d000)                     = 0x5f462437d000
+rt_sigaction(SIGRT_1, {sa_handler=0x764e808995f0, sa_mask=[], sa_flags=SA_RESTORER|SA_ONSTACK|SA_RESTART|SA_SIGINFO, sa_restorer=0x764e80845330}, NULL, 8) = 0
+rt_sigprocmask(SIG_UNBLOCK, [RTMIN RT_1], NULL, 8) = 0
+mmap(NULL, 8392704, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x764e7ffff000
+mprotect(0x764e80000000, 8388608, PROT_READ|PROT_WRITE) = 0
+rt_sigprocmask(SIG_BLOCK, ~[], [], 8)   = 0
+clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x764e807ff990, parent_tid=0x764e807ff990, exit_signal=0, stack=0x764e7ffff000, stack_size=0x7fff80, tls=0x764e807ff6c0}strace: Process 25925 attached
+ => {parent_tid=[25925]}, 88) = 25925
+[pid 25925] rseq(0x764e807fffe0, 0x20, 0, 0x53053053 <unfinished ...>
+[pid 25924] rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+[pid 25925] <... rseq resumed>)         = 0
+[pid 25924] <... rt_sigprocmask resumed>NULL, 8) = 0
+[pid 25925] set_robust_list(0x764e807ff9a0, 24 <unfinished ...>
+[pid 25924] mmap(NULL, 8392704, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0 <unfinished ...>
+[pid 25925] <... set_robust_list resumed>) = 0
+[pid 25924] <... mmap resumed>)         = 0x764e7f7fe000
+[pid 25925] rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+[pid 25924] mprotect(0x764e7f7ff000, 8388608, PROT_READ|PROT_WRITE <unfinished ...>
+[pid 25925] <... rt_sigprocmask resumed>NULL, 8) = 0
+[pid 25924] <... mprotect resumed>)     = 0
+[pid 25925] write(1, "dyn_deadlock: starting two threa"..., 99dyn_deadlock: starting two threads that will deadlock in ~1s...
+thread1: holds A, waiting for B...
+ <unfinished ...>
+[pid 25924] rt_sigprocmask(SIG_BLOCK, ~[],  <unfinished ...>
+[pid 25925] <... write resumed>)        = 99
+[pid 25924] <... rt_sigprocmask resumed>[], 8) = 0
+[pid 25925] clock_nanosleep(CLOCK_REALTIME, 0, {tv_sec=1, tv_nsec=0},  <unfinished ...>
+[pid 25924] clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x764e7fffe990, parent_tid=0x764e7fffe990, exit_signal=0, stack=0x764e7f7fe000, stack_size=0x7fff80, tls=0x764e7fffe6c0}strace: Process 25926 attached
+ => {parent_tid=[25926]}, 88) = 25926
+[pid 25926] rseq(0x764e7fffefe0, 0x20, 0, 0x53053053 <unfinished ...>
+[pid 25924] rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+[pid 25926] <... rseq resumed>)         = 0
+[pid 25924] <... rt_sigprocmask resumed>NULL, 8) = 0
+[pid 25926] set_robust_list(0x764e7fffe9a0, 24 <unfinished ...>
+[pid 25924] futex(0x764e807ff990, FUTEX_WAIT_BITSET|FUTEX_CLOCK_REALTIME, 25925, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+[pid 25926] <... set_robust_list resumed>) = 0
+[pid 25926] rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+[pid 25926] write(1, "thread2: holds B, waiting for A."..., 35thread2: holds B, waiting for A...
+) = 35
+[pid 25926] clock_nanosleep(CLOCK_REALTIME, 0, {tv_sec=1, tv_nsec=0},  <unfinished ...>
+[pid 25925] <... clock_nanosleep resumed>0x764e807fee70) = 0
+[pid 25926] <... clock_nanosleep resumed>0x764e7fffde70) = 0
+[pid 25925] futex(0x5f45f941c080, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+[pid 25926] futex(0x5f45f941c040, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+[pid 25924] <... futex resumed>)        = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+strace: Process 25924 detached
+strace: Process 25926 detached
+strace: Process 25925 detached

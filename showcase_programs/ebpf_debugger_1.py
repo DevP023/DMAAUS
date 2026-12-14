@@ -155,6 +155,17 @@ def live_tids(pid):
         return set()
 
 
+def read_u32(pid, addr):
+    """Current 4-byte value at addr in the target, or 0 if unreadable.
+    Reading /proc/<pid>/mem does not stop or attach to the target."""
+    try:
+        with open(f"/proc/{pid}/mem", "rb", buffering=0) as f:
+            f.seek(addr)
+            return struct.unpack("<I", f.read(4))[0]
+    except (OSError, ValueError, OverflowError, struct.error):
+        return 0
+
+
 def classify_wait(w, tids):
     """Work out WHAT a blocked futex wait is waiting for.
 
@@ -166,10 +177,13 @@ def classify_wait(w, tids):
       'join'     non-private wait whose val is a live TID of this process:
                  pthread_join waits on the target thread's tid word until the
                  kernel clears it at thread exit. The 'owner' is the joined thread.
+      'timed'    the wait has a timeout, so it can end by itself: no edge.
       'other'    condvar / semaphore / barrier / robust mutex / anything else:
                  there is no single owner we can name, so NO edge is drawn
                  (better a missed deadlock than an invented one).
     """
+    if w.get("timed"):
+        return ("timed", None)
     cmd = w["op"] & 0x7F
     if cmd in (6, 13):
         owner = w["word"] & FUTEX_TID_MASK
@@ -301,19 +315,12 @@ latency_threshold_ns = LATENCY_THRESHOLD_NS
 # In-Kernel C Engine with injected dynamic matching logic
 ebpf_c_code = f"""
 #include <uapi/linux/ptrace.h>
+#include <linux/sched.h>
+#include <linux/sched/signal.h>
 
 BPF_HASH(target_pids, u32, u32);
 BPF_HASH(main_reached, u32, u8);
 
-// --- Fork-following (Use Case: packers/anti-debug loaders that reach the
-// real payload via fork()+manual entry-point jump instead of execve(), e.g.
-// Kiteshield's "userland exec" -- sched_process_exec never fires for that
-// child, so it would otherwise never be traced). tid -> clone() flags,
-// recorded at sys_enter and consumed at sys_exit of the same clone/clone3
-// call, purely to tell a new PROCESS (fork) from a new THREAD (CLONE_THREAD),
-// which must not be added to target_pids as if it were a separate process.
-BPF_HASH(fork_flags, u64, u64);
-#define CLONE_THREAD_FLAG 0x00010000ULL
 struct read_info_t {{
     u64 buf_ptr;
 }};
@@ -358,7 +365,7 @@ struct futex_wait_t {{
     u32 word;         // *uaddr at entry     (PI mutex: owner TID lives here)
     u32 owner_raw;    // *(uaddr + 8) at entry (glibc pthread_mutex_t.__owner)
     int ustack_id;
-    u32 pad;
+    u32 timed;        // 1 if the wait has a timeout
 }};
 BPF_HASH(futex_waits, u32, struct futex_wait_t);
 
@@ -401,6 +408,11 @@ int trace_main_entry(struct pt_regs *ctx) {{
 
 // Kernel Event: Fires when any new process is executed
 TRACEPOINT_PROBE(sched, sched_process_exec) {{
+    // execve() replaces the program: close the gate again so the new image's
+    // startup is filtered until it reaches __libc_start_main itself.
+    u32 epid = bpf_get_current_pid_tgid() >> 32;
+    if (target_pids.lookup(&epid)) main_reached.delete(&epid);
+
     char comm[16];
     bpf_get_current_comm(&comm, sizeof(comm));
 
@@ -414,31 +426,36 @@ TRACEPOINT_PROBE(sched, sched_process_exec) {{
     return 0;
 }}
 
+// --- Fork-following ---
+// Runs in the parent BEFORE the new task can execute, for fork, vfork, clone
+// and clone3 alike. A new process is followed (including freestanding packer
+// loaders that never reach main); a new thread shares our tgid and is skipped.
+RAW_TRACEPOINT_PROBE(sched_process_fork) {{
+    u32 ppid = bpf_get_current_pid_tgid() >> 32;
+    if (target_pids.lookup(&ppid) == NULL) return 0;
+
+    struct task_struct *child = (struct task_struct *)ctx->args[1];
+    u32 cpid = 0;
+    bpf_probe_read_kernel(&cpid, sizeof(cpid), &child->tgid);
+    if (cpid == 0 || cpid == ppid) return 0;
+
+    u32 val = 1;
+    target_pids.update(&cpid, &val);
+    // A plain fork() child is already past main: it inherits the parent's gate.
+    if (main_reached.lookup(&ppid)) {{
+        u8 passed = 1;
+        main_reached.update(&cpid, &passed);
+    }}
+    bpf_trace_printk("FORK_FOLLOW:PARENT:%d:CHILD:%d\\n", ppid, cpid);
+    return 0;
+}}
+
 TRACEPOINT_PROBE(raw_syscalls, sys_enter) {{
     u32 pid = bpf_get_current_pid_tgid() >> 32;
     if (target_pids.lookup(&pid) == NULL) return 0;
 
     u64 syscall_id = args->id;
     u64 tid_f = bpf_get_current_pid_tgid() & 0xFFFFFFFF;
-
-    // Fork-following, part 1/2: remember this clone()/clone3() call's flags so
-    // sys_exit can tell whether it created a new process or just a thread.
-    // fork()/vfork() need no entry here -- they can never set CLONE_THREAD.
-    // Deliberately placed BEFORE the main_reached gate below: a freestanding
-    // loader with no libc (e.g. a packer's userland-exec stub) never reaches
-    // __libc_start_main and so never sets main_reached for itself, but it can
-    // still fork() the real payload, and that fork must not be missed just
-    // because the forking process itself has no "main" to reach.
-    if (syscall_id == 56 || syscall_id == 435) {{   // clone, clone3
-        u64 flags = 0;
-        if (syscall_id == 56) {{
-            flags = (u64)args->args[0];   // raw clone(): flags is arg0 (not the libc wrapper's order)
-        }} else {{
-            // clone3: arg0 points to struct clone_args, whose first u64 field is flags
-            bpf_probe_read_user(&flags, sizeof(flags), (void *)args->args[0]);
-        }}
-        fork_flags.update(&tid_f, &flags);
-    }}
 
     if (main_reached.lookup(&pid) == NULL) return 0;
 
@@ -507,6 +524,7 @@ TRACEPOINT_PROBE(raw_syscalls, sys_enter) {{
                 fw.uaddr = (u64)args->args[0];
                 fw.op = fop;
                 fw.val = (u32)args->args[2];
+                fw.timed = args->args[3] != 0;   // arg3 is the timeout pointer
                 fw.ustack_id = gevt.ustack_id;
                 // Best-effort, non-faulting reads: uaddr is not always a mutex
                 // (pthread_join waits on a tid word), in which case the userspace
@@ -535,29 +553,6 @@ TRACEPOINT_PROBE(raw_syscalls, sys_exit) {{
     u64 tid = pid_tgid & 0xFFFFFFFF;
 
     if (target_pids.lookup(&pid) == NULL) return 0;
-
-    // Fork-following, part 2/2: a successful clone/fork/vfork/clone3 that did
-    // NOT set CLONE_THREAD created a brand-new process (new tgid == its
-    // return value here). Start tracking it immediately -- before the child
-    // has run a single instruction of its own -- so that when it later hits
-    // the __libc_start_main uprobe (or, for a process with no libc, never
-    // does, and simply isn't traced past this point), it is already a known
-    // target and tracing can begin for it too. Deliberately placed BEFORE the
-    // main_reached gate below, for the same reason as in sys_enter: the
-    // forking process (e.g. a freestanding packer loader) may never set
-    // main_reached for itself.
-    if (args->id == 56 || args->id == 57 || args->id == 58 || args->id == 435) {{
-        u64 flags = 0;
-        u64 *pf = fork_flags.lookup(&tid);
-        if (pf) {{ flags = *pf; fork_flags.delete(&tid); }}
-        long fret = args->ret;
-        if (fret > 0 && !(flags & CLONE_THREAD_FLAG)) {{
-            u32 child_pid = (u32)fret;
-            u32 val = 1;
-            target_pids.update(&child_pid, &val);
-            bpf_trace_printk("FORK_FOLLOW:PARENT:%d:CHILD:%d\\n", pid, child_pid);
-        }}
-    }}
 
     if (main_reached.lookup(&pid) == NULL) return 0;
 
@@ -609,6 +604,16 @@ TRACEPOINT_PROBE(raw_syscalls, sys_exit) {{
 TRACEPOINT_PROBE(sched, sched_process_exit) {{
     u32 pid = bpf_get_current_pid_tgid() >> 32;
     if (target_pids.lookup(&pid) == NULL) return 0;
+
+    // This tracepoint fires once per THREAD. signal->live has already been
+    // decremented here, so non-zero means other threads are still running.
+    struct task_struct *task = (struct task_struct *)bpf_get_current_task();
+    struct signal_struct *sig = NULL;
+    int live = 0;
+    bpf_probe_read_kernel(&sig, sizeof(sig), &task->signal);
+    bpf_probe_read_kernel(&live, sizeof(live), &sig->live.counter);
+    if (live != 0) return 0;
+
     bpf_trace_printk("PROC_EXIT:PID:%d\\n", pid);
     target_pids.delete(&pid);
     main_reached.delete(&pid);
@@ -708,6 +713,8 @@ def _describe_wait(pid, w, kind, owner):
         return f"blocked {age} on mutex {_lock_label(pid, w['uaddr'])}, held by {who}"
     if kind == "join":
         return f"blocked {age} waiting for {_tid_label(pid, owner)} to exit (pthread_join)"
+    if kind == "timed":
+        return f"blocked {age} in a timed wait on {_lock_label(pid, w['uaddr'])} (can end by itself, not used for cycle detection)"
     cmd = w["op"] & 0x7F
     return (f"blocked {age} in {FUTEX_WAIT_OPS.get(cmd, f'op_{cmd}')} on {_lock_label(pid, w['uaddr'])} "
             f"(no single owner: condvar / semaphore / other, so not used for cycle detection)")
@@ -757,6 +764,7 @@ def check_deadlocks():
         by_pid.setdefault(v.pid, []).append((k, {
             "tid": v.tid, "age": (now - v.ts) / 1e9, "uaddr": v.uaddr, "op": v.op,
             "val": v.val, "word": v.word, "owner_raw": v.owner_raw, "ustack_id": v.ustack_id,
+            "timed": v.timed,
         }))
 
     active = set()
@@ -773,6 +781,10 @@ def check_deadlocks():
         for _, w in entries:
             if w["age"] < args.deadlock_sec or w["tid"] not in tids:
                 continue
+            # The values captured at sys_enter may be out of date (owner not
+            # yet written, or the lock has changed hands): read them again now.
+            w = dict(w, word=read_u32(pid, w["uaddr"]),
+                     owner_raw=read_u32(pid, w["uaddr"] + 8))
             kind, owner = classify_wait(w, tids)
             info[w["tid"]] = (w, kind, owner)
             if owner is not None:
@@ -799,6 +811,11 @@ def forget_process_waits(exited_pid):
         reported_cycles.discard(key)
 
 
+# PIDs whose memory map BCC has already read. Loading it while the process is
+# alive lets stack addresses still be named after the process has exited.
+symbols_loaded = set()
+
+
 def handle_gate_event(cpu, data, size):
     """Perf-buffer callback for the generic syscall gate (was OTHER_GATE +
     ARGS_LO/MID/HI). One complete event per syscall -- replaces the old
@@ -806,6 +823,9 @@ def handle_gate_event(cpu, data, size):
     corrupt each other's pending args, since there's no shared cache."""
     event = b["gate_events"].event(data)
     hit_pid = event.pid
+    if hit_pid not in symbols_loaded:
+        symbols_loaded.add(hit_pid)
+        b.sym(0, hit_pid)     # makes BCC read the memory map now
     hit_tid = event.tid
     syscall_id = event.syscall_id
     ustack_id = event.ustack_id
@@ -914,7 +934,7 @@ try:
                 parts = msg.split(b":")
                 parent_pid, child_pid = int(parts[2]), int(parts[4])
                 print(f"[+] PID {parent_pid} forked a new process -> following child PID {child_pid} too "
-                      f"(not a pthread: no CLONE_THREAD)")
+                      f"(a new process, not a thread)")
 
             elif b"WRITE_META" in msg:
                 parts = msg.split(b":")

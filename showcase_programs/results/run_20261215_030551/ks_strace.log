@@ -1,0 +1,10 @@
+execve("/home/dev/DMAAUS/showcase_programs/Licence usecase/kiteshield/hello_loop.ks", ["/home/dev/DMAAUS/showcase_progra"...], 0x7ffc00c90128 /* 17 vars */) = 0
+getpid()                                = 22978
+stat("/proc/22978/status", {st_mode=S_IFREG|0444, st_size=0, ...}) = 0
+open("/proc/22978/status", O_RDONLY)    = 3
+read(3, "Name:\thello_loop.ks\nUmask:\t0002\n"..., 4095) = 1546
+close(3)                                = 0
+write(2, "[kiteshield] runtime.c:942 We're"..., 84[kiteshield] runtime.c:942 We're being traced, exiting (-DNO_ANTIDEBUG to suppress)
+) = 84
+exit(1)                                 = ?
++++ exited with 1 +++

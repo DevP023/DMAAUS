@@ -4,6 +4,7 @@
 #   sudo ./bench_overhead.sh       (5 runs per configuration)
 #   sudo ./bench_overhead.sh 10    (10 runs)
 set -u
+set -m          # so that kill -INT reaches the debugger started in the background
 RUNS=${1:-5}
 cd "$(dirname "$0")"
 OUT=bench_results.csv

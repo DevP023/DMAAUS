@@ -1,0 +1,256 @@
+[*] Initializing eBPF Debugger for targets: ['dyn_deadlock']... (mode: trace)
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:12:
+arch/x86/include/asm/current.h:23:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+   23 |                 return this_cpu_read_const(const_current_task);
+      |                        ^
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:38: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                                             ^
+note: (skipping 4 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:90:1: note: expanded from here
+   90 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:12:
+arch/x86/include/asm/current.h:23:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:9: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:89:1: note: expanded from here
+   89 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:13:
+arch/x86/include/asm/processor.h:559:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+  559 |                 return this_cpu_read_const(const_cpu_current_top_of_stack);
+      |                        ^
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:38: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                                             ^
+note: (skipping 4 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:116:1: note: expanded from here
+  116 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+In file included from /virtual/main.c:3:
+In file included from include/linux/sched.h:13:
+arch/x86/include/asm/processor.h:559:10: warning: multiple identical address spaces specified for type [-Wduplicate-decl-specifier]
+arch/x86/include/asm/percpu.h:560:36: note: expanded from macro 'this_cpu_read_const'
+  560 | #define this_cpu_read_const(pcp)                        __raw_cpu_read_const(pcp)
+      |                                                         ^
+arch/x86/include/asm/percpu.h:148:35: note: expanded from macro '__raw_cpu_read_const'
+  148 | #define __raw_cpu_read_const(pcp)       __raw_cpu_read(, , pcp)
+      |                                         ^
+arch/x86/include/asm/percpu.h:140:9: note: expanded from macro '__raw_cpu_read'
+  140 |         *(qual __my_cpu_type(pcp) * __force)__my_cpu_ptr(&(pcp));       \
+      |                ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+include/linux/args.h:25:24: note: expanded from macro '__CONCAT'
+   25 | #define __CONCAT(a, b) a ## b
+      |                        ^
+<scratch space>:115:1: note: expanded from here
+  115 | __seg_gs
+      | ^
+<built-in>:358:33: note: expanded from macro '__seg_gs'
+  358 | #define __seg_gs __attribute__((address_space(256)))
+      |                                 ^
+4 warnings generated.
+[*] Attached __libc_start_main uprobe filter (skipping startup overhead)...
+[*] Listening for process execution...
+
+[+] Kernel caught execution of 'dyn_deadlock'! Auto-registered PID: 21389
+
+[*] Traced (not paused) -> sys_rseq (ID 334)
+    Subsystem : [Restartable Sequences] | Target PID: 21389 | TID: 21390
+    Arguments : arg0=0x714632ffffe0, arg1=0x20, arg2=0x0, arg3=0x53053053, arg4=0x0, arg5=0x7146333a0440
+
+[*] Traced (not paused) -> sys_set_robust_list (ID 273)
+    Subsystem : [Futex Robust List] | Target PID: 21389 | TID: 21390
+    Arguments : arg0=0x714632fff9a0, arg1=0x18, arg2=0x0, arg3=0x53053053, arg4=0x0, arg5=0x7146333a0440
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21390
+    Arguments : how: 2, set: 0x714632ffffb0, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_clock_nanosleep (ID 230)
+    Subsystem : [Clocks & Time] | Target PID: 21389 | TID: 21390
+    Arguments : clock: CLOCK_REALTIME (0), flags: 0, req_ptr: 0x714632ffee70
+
+[*] Traced (not paused) -> sys_rseq (ID 334)
+    Subsystem : [Restartable Sequences] | Target PID: 21389 | TID: 21391
+    Arguments : arg0=0x7146327fefe0, arg1=0x20, arg2=0x0, arg3=0x53053053, arg4=0x75, arg5=0x0
+
+[*] Traced (not paused) -> sys_set_robust_list (ID 273)
+    Subsystem : [Futex Robust List] | Target PID: 21389 | TID: 21391
+    Arguments : arg0=0x7146327fe9a0, arg1=0x18, arg2=0x0, arg3=0x53053053, arg4=0x75, arg5=0x0
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21391
+    Arguments : how: 2, set: 0x7146327fefb0, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_clock_nanosleep (ID 230)
+    Subsystem : [Clocks & Time] | Target PID: 21389 | TID: 21391
+    Arguments : clock: CLOCK_REALTIME (0), flags: 0, req_ptr: 0x7146327fde70
+
+[*] Traced (not paused) -> sys_5 (ID 5)
+    Subsystem : [General System Call] | Target PID: 21389 | TID: 21389
+    Arguments : arg0=0x1, arg1=0x7ffef29097a0, arg2=0x714633202ee0, arg3=0x7ffef29096b0, arg4=0x0, arg5=0x71463336f380
+
+[*] Traced (not paused) -> sys_318 (ID 318)
+    Subsystem : [General System Call] | Target PID: 21389 | TID: 21389
+    Arguments : arg0=0x71463320b178, arg1=0x8, arg2=0x1, arg3=0x7ffef29096b0, arg4=0x0, arg5=0x71463336f380
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 21389 | TID: 21389
+    Arguments : brk_addr: 0x0
+
+[*] Traced (not paused) -> sys_brk (ID 12)
+    Subsystem : [Heap Allocation] | Target PID: 21389 | TID: 21389
+    Arguments : brk_addr: 0x643d13f44000
+
+[*] Traced (not paused) -> sys_13 (ID 13)
+    Subsystem : [General System Call] | Target PID: 21389 | TID: 21389
+    Arguments : arg0=0x21, arg1=0x7ffef29096d0, arg2=0x0, arg3=0x8, arg4=0x0, arg5=0x410
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21389
+    Arguments : how: 1, set: 0x7ffef2909898, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_mmap (ID 9)
+    Subsystem : [Memory Mapping] | Target PID: 21389 | TID: 21389
+    Arguments : addr: 0x0, len: 8392704, prot: 0x0, flags: 0x20022, fd: 4294967295
+
+[*] Traced (not paused) -> sys_mprotect (ID 10)
+    Subsystem : [Memory Protection] | Target PID: 21389 | TID: 21389
+    Arguments : addr: 0x714632800000, len: 8388608, prot: 0x3
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21389
+    Arguments : how: 0, set: 0x7146331d6e70, oldset: 0x7ffef2909888, sigsetsize: 8
+
+[*] Traced (never signal-gated) -> sys_clone3 (ID 435)
+    Subsystem : [Process/Thread Creation] | Target PID: 21389 | TID: 21389
+    Arguments : clone_args_ptr: 0x7ffef2909780, size: 88
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21389
+    Arguments : how: 2, set: 0x7ffef2909888, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_mmap (ID 9)
+    Subsystem : [Memory Mapping] | Target PID: 21389 | TID: 21389
+    Arguments : addr: 0x0, len: 8392704, prot: 0x0, flags: 0x20022, fd: 4294967295
+
+[*] Traced (not paused) -> sys_mprotect (ID 10)
+    Subsystem : [Memory Protection] | Target PID: 21389 | TID: 21389
+    Arguments : addr: 0x714631fff000, len: 8388608, prot: 0x3
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21389
+    Arguments : how: 0, set: 0x7146331d6e70, oldset: 0x7ffef2909888, sigsetsize: 8
+
+[*] Traced (never signal-gated) -> sys_clone3 (ID 435)
+    Subsystem : [Process/Thread Creation] | Target PID: 21389 | TID: 21389
+    Arguments : clone_args_ptr: 0x7ffef2909780, size: 88
+
+[*] Traced (not paused) -> sys_rt_sigprocmask (ID 14)
+    Subsystem : [Signal Mask Operations] | Target PID: 21389 | TID: 21389
+    Arguments : how: 2, set: 0x7ffef2909888, oldset: 0x0, sigsetsize: 8
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 21389 | TID: 21389
+    Arguments : uaddr: 0x714632fff990, op: FUTEX_WAIT_BITSET, val: 21390
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 21389 | STDOUT (1) | 64 bytes
+    Buffer Ptr: 0x643d13f232a0
+    Payload   : "dyn_deadlock: starting two threads that will deadlock in ~1s..."
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 21389 | STDOUT (1) | 35 bytes
+    Buffer Ptr: 0x643d13f232a0
+    Payload   : "thread1: holds A, waiting for B..."
+
+[TRACE - Output] sys_write (ID 1)
+    Target PID: 21389 | STDOUT (1) | 35 bytes
+    Buffer Ptr: 0x643d13f232a0
+    Payload   : "thread2: holds B, waiting for A..."
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 21389 | TID: 21390
+    Arguments : uaddr: 0x643ce7b2f080, op: FUTEX_WAIT|PRIVATE, val: 2
+
+[*] Traced (not paused) -> sys_futex (ID 202)
+    Subsystem : [Futex / Thread Contention] | Target PID: 21389 | TID: 21391
+    Arguments : uaddr: 0x643ce7b2f040, op: FUTEX_WAIT|PRIVATE, val: 2
+
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 1000.15 ms -- PID 21389 (TID 21390)
+    Subsystem : [Clocks & Time] | Threshold: 5.00 ms
+    #0  0x00007146330ecb9f in __GI___clock_nanosleep+0xbf [libc.so.6]
+    #1  0x00007146330f9ae7 in nanosleep+0x17 [libc.so.6]
+    #2  0x000071463310ed53 in sleep+0x43 [libc.so.6]
+    #3  0x0000643ce7b2c270 in thread1+0x47 [dyn_deadlock]
+    #4  0x000071463309cb64 in start_thread+0x384 [libc.so.6]
+    #5  0x0000714633129e8c in __GI___clone3+0x2c [libc.so.6]
+
+[SLOW CALL] sys_clock_nanosleep (ID 230) took 1000.08 ms -- PID 21389 (TID 21391)
+    Subsystem : [Clocks & Time] | Threshold: 5.00 ms
+    #0  0x00007146330ecb9f in __GI___clock_nanosleep+0xbf [libc.so.6]
+    #1  0x00007146330f9ae7 in nanosleep+0x17 [libc.so.6]
+    #2  0x000071463310ed53 in sleep+0x43 [libc.so.6]
+    #3  0x0000643ce7b2c2fa in thread2+0x47 [dyn_deadlock]
+    #4  0x000071463309cb64 in start_thread+0x384 [libc.so.6]
+    #5  0x0000714633129e8c in __GI___clone3+0x2c [libc.so.6]
+
+[!!] DEADLOCK DETECTED -- PID 21389 (dyn_deadlock)
+    Wait-for cycle: TID 21390 -> TID 21391 -> TID 21390
+    (each thread is blocked on a lock held by the next; none of them can ever proceed)
+    TID 21390 blocked 2.2s on mutex lock_b (0x643ce7b2f080), held by TID 21391
+        #0  0x0000714633099030 in __lll_lock_wait+0x30 [libc.so.6]
+        #1  0x0000643ce7b2c27f in thread1+0x56 [dyn_deadlock]
+        #2  0x000071463309cb64 in start_thread+0x384 [libc.so.6]
+        #3  0x0000714633129e8c in __GI___clone3+0x2c [libc.so.6]
+    TID 21391 blocked 2.2s on mutex lock_a (0x643ce7b2f040), held by TID 21390
+        #0  0x0000714633099030 in __lll_lock_wait+0x30 [libc.so.6]
+        #1  0x0000643ce7b2c309 in thread2+0x56 [dyn_deadlock]
+        #2  0x000071463309cb64 in start_thread+0x384 [libc.so.6]
+        #3  0x0000714633129e8c in __GI___clone3+0x2c [libc.so.6]
+    Also blocked (not part of the cycle):
+      TID 21389 (main) blocked 3.2s waiting for TID 21390 to exit (pthread_join)  <-- stuck behind the deadlock
+
